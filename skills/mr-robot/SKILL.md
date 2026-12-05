@@ -106,7 +106,8 @@ do not read all of them. A Django API loads 03a+03b+03c+03e; a chat app adds 03f
 service adds 03h; GraphQL or WebSocket endpoints add 03j; delegated login (OAuth/OIDC)
 adds 03k; SAML SSO (assertions, IdP/SP metadata, python3-saml/opensaml/passport-saml)
 adds 03m; a reverse proxy/CDN in the deploy config (nginx/traefik/envoy) adds 03i;
-a browser/proxy HAR capture to review (or a TLS-terminating hop) adds 03l.
+a browser/proxy HAR capture to review (or a TLS-terminating hop) adds 03l;
+Terraform/CFN/Pulumi/CDK, IAM policy JSON, or CI cloud OIDC login actions add 03q.
 
 Seed your attacker notebook with top-3 entry-point hypotheses: *if I were breaking in,
 which endpoint do I hit first, and why?*
@@ -209,7 +210,8 @@ severity first:
    [03m](references/03m-saml-federation.md) (SAML SSO: XSW, unsigned assertions, replay),
    [03n](references/03n-known-cves.md) (known exploited CVEs: fingerprint → verify → prove),
    [03o](references/03o-xs-leaks.md) (XS-leaks: ETag/length, connection-pool, frame & timing oracles),
-   [03p](references/03p-grpc-sse.md) (gRPC: reflection, transcoding diffs, metadata auth; SSE token/Origin/replay).
+   [03p](references/03p-grpc-sse.md) (gRPC: reflection, transcoding diffs, metadata auth; SSE token/Origin/replay),
+   [03q](references/03q-cloud-iam.md) (cloud IAM privilege, public data plane, metadata/SSRF chain, CI OIDC trust).
 
 **4b. Live exploitation** (Phase 0 required — local instance + user confirmed):
 
@@ -396,6 +398,7 @@ reading the patch alone.
 | `references/03n-known-cves.md` | framework/runtime versions in scope → verify known exploited CVEs (React2Shell, PHP2Shell, middleware bypass) |
 | `references/03o-xs-leaks.md` | cross-origin state questions (account existence, redirect targets, activity) → side-channel oracle recipes |
 | `references/03p-grpc-sse.md` | `.proto`/grpc-gateway/EventSource/`text/event-stream` surfaces (RPC methods, SSE feeds) → transport authz & differential checks |
+| `references/03q-cloud-iam.md` | Terraform/CFN/Pulumi/CDK, IAM policy JSON, CI cloud OIDC → privilege, public data plane, metadata chain, committed keys |
 | `references/04-report-template.md` | Phase 6 — writing the report |
 | `references/06-remediation.md` | Phase 7 — proposing/validating fixes per finding family |
 | `references/07-ci-sarif.md` | CI gates, SARIF export, KEV enrichment |

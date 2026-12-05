@@ -46,6 +46,7 @@ bash skills/mr-robot/scripts/retest.sh skills/mr-robot/assets/fixture/.mr-robot/
 | Dependency CVEs (osv/trivy) | `requirements.txt` (scanned statically; not installed) |
 | Dockerfile lint (hadolint + trivy + checkov) | `Dockerfile` |
 | Kubernetes misconfig (kube-linter + checkov + trivy) | `k8s/deploy.yaml` |
+| Overbroad IAM (03q cloud-IAM rehearsal) | `infra/iam-overbroad.json` |
 | Go security + staticcheck (gosec) | `main.go` / `go.mod` |
 | Stack fingerprint for tagged nuclei runs | all of the above |
 | Live DAST + localhost port sweep | boot `app.py` → `--live` |

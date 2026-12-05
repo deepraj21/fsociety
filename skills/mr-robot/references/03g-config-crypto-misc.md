@@ -11,8 +11,11 @@ findings.json — your job is the ones tools miss and the triage.
 - **Default accounts/paths:** default admin panels, sample apps (`/examples`, `/docs`
   auto-swagger in prod), unchanged default secrets in shipped config.
 - **CORS/proxy:** → 03b §4 (cross-link; don't duplicate).
-- **Cloud/IaC:** public S3/GCS buckets, `0.0.0.0/0` SG rules, IAM `*` actions, unencrypted
-  volumes, no MFA on root (checkov covers most — verify the *high* ones in source).
+- **Cloud/IaC:** → [03q](03q-cloud-iam.md) for IAM privilege, public data plane,
+  metadata/SSRF chains, committed cloud keys, and CI OIDC trust gaps (checkov/trivy
+  candidates still land in findings.json — verify the *high* ones there). Keep
+  `0.0.0.0/0` SG / unencrypted-volume triage here only when they are pure network
+  or disk misconfig with no identity angle.
 - **Containers:** privileged, `hostNetwork`, running as root (`USER` missing), secrets in
   `ENV`/layers, latest tags, no read-only rootfs (local rule `mr-robot-yaml-privileged-container`).
   - **Runtime sockets & identities (the escalation staples):** `docker.sock`
@@ -24,7 +27,7 @@ findings.json — your job is the ones tools miss and the triage.
     mounts of `/`, `/etc`, SSH dirs; `automountServiceAccountToken: true` on
     workloads that need no API. Detect in compose/k8s manifests + Dockerfiles
     (checkov/trivy flag many — verify the *high* ones in source, same rule as
-    the Cloud/IaC row above). Report as container-escape/secrets exposure
+    the 03q / IaC rule above). Report as container-escape/secrets exposure
     (`rce-chain` when combined with a writeable host mount); 01 feeds the
     manifest inventory.
 - **Secrets hygiene** (A07 cross): gitleaks hits — verify they're not *live* creds (rotate

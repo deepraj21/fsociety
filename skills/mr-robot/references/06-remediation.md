@@ -1,7 +1,7 @@
 # 06 — Remediation playbook
 
 Fix patterns that actually close findings. Load this in Phase 7, after the verdict —
-one section per finding family, each tied back to its attack catalog (`03a`–`03p`).
+one section per finding family, each tied back to its attack catalog (`03a`–`03q`).
 Scanner-provided remediation text (`remediation` fields from kube-linter/nuclei/trivy)
 is the source of truth when present; this file is the pattern behind it.
 
@@ -112,6 +112,22 @@ is the source of truth when present; this file is the pattern behind it.
   RuntimeDefault`, `allowPrivilegeEscalation: false`, `capabilities.drop: [ALL]`,
   resource requests/limits, pinned image tags, no default-namespace workloads,
   NetworkPolicies default-deny.
+
+## Cloud IAM (03q)
+
+- **Least privilege:** replace `Action:"*"` / `Resource:"*"` with explicit
+  service actions and resource ARNs; drop admin-equivalent managed policies from
+  app/CI principals; require `iam:PassedToService` conditions on `PassRole`.
+- **Public data plane:** enable S3 Block Public Access (account + bucket); remove
+  `allUsers` / anonymous blob access; deny `Principal:"*"` on queues/topics unless
+  the object is deliberately public and secret-free.
+- **Metadata:** require IMDSv2 (`HttpTokens=required`, hop limit 1); prefer
+  workload identity / Managed Identity over long-lived keys on the instance.
+- **Secrets:** rotate any committed AKIA/SA JSON/client secret; move to Secrets
+  Manager / SSM / Secret Manager with no plaintext `default`; never re-commit.
+- **CI OIDC:** constrain trust `sub` to `repo:ORG/REPO:ref:refs/heads/main` (or
+  environment); remove long-lived cloud keys from Actions when OIDC works;
+  `id-token: write` only on jobs that need assume-role.
 
 ## Races / TOCTOU / business logic (03e)
 

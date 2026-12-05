@@ -1,0 +1,15 @@
+{
+  "_comment": "INTENTIONALLY VULNERABLE — mr-robot fixture for 03q cloud-IAM rehearsal. Never deploy. Action/Resource wildcards are the finding.",
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "MrRobotFixtureOverbroad",
+      "Effect": "Allow",
+      "Action": "*",
+      "Resource": "*",
+      "Principal": {
+        "AWS": "arn:aws:iam::123456789012:role/mr-robot-fixture-app"
+      }
+    }
+  ]
+}
