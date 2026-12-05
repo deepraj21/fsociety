@@ -1,0 +1,12 @@
+# INTENTIONALLY VULNERABLE — mr-robot fixture for 03u messaging rehearsal.
+# Fake queued reset email whose link is built from request Host (poisonable).
+# Never send; local log/catcher evidence only.
+
+To: test@test
+Subject: Reset your password
+Body:
+  Click to reset: http://{{request.Host}}/reset?token=mr-robot-poc-reset-token
+
+# Finding class (03u §1): if {{request.Host}} is taken from Host /
+# X-Forwarded-Host without an allowlist, curl -H 'Host: mr-robot-poc.localhost'
+# against a local /forgot makes the token land on an attacker-chosen host.

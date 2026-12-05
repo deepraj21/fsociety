@@ -1,0 +1,20 @@
+{
+  "_comment": "INTENTIONALLY VULNERABLE — mr-robot fixture for 03r payments rehearsal. Unsigned payment_succeeded event a handler might trust without constructEvent/HMAC. Never deploy; never POST to a real processor.",
+  "id": "evt_mr_robot_poc_unsigned",
+  "object": "event",
+  "type": "payment_intent.succeeded",
+  "livemode": false,
+  "data": {
+    "object": {
+      "id": "pi_mr_robot_poc",
+      "object": "payment_intent",
+      "amount": 1,
+      "currency": "usd",
+      "status": "succeeded",
+      "metadata": {
+        "order_id": "mr-robot-poc-order",
+        "note": "client-trusted amount + missing webhook signature = the finding"
+      }
+    }
+  }
+}

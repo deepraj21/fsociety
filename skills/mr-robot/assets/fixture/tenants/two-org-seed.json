@@ -1,0 +1,30 @@
+{
+  "_comment": "INTENTIONALLY VULNERABLE pattern — mr-robot fixture for 03t multi-tenant rehearsal. Two orgs; object ids are guessable; no tenant filter implied. Source-only seed — not a live DB.",
+  "orgs": [
+    {
+      "org_id": "org_a",
+      "name": "Acme Fixture A",
+      "members": [{ "user_id": "user_a1", "role": "admin" }]
+    },
+    {
+      "org_id": "org_b",
+      "name": "Acme Fixture B",
+      "members": [{ "user_id": "user_b1", "role": "member" }]
+    }
+  ],
+  "objects": [
+    {
+      "id": "obj_1001",
+      "org_id": "org_a",
+      "title": "A-secret-invoice",
+      "amount_cents": 9999
+    },
+    {
+      "id": "obj_1002",
+      "org_id": "org_b",
+      "title": "B-secret-invoice",
+      "amount_cents": 42
+    }
+  ],
+  "anti_pattern": "GET /api/invoices/{id} with session for org_a must not return obj_1002 — missing WHERE org_id = current_org is the 03t finding"
+}

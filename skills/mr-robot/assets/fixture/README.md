@@ -47,6 +47,9 @@ bash skills/mr-robot/scripts/retest.sh skills/mr-robot/assets/fixture/.mr-robot/
 | Dockerfile lint (hadolint + trivy + checkov) | `Dockerfile` |
 | Kubernetes misconfig (kube-linter + checkov + trivy) | `k8s/deploy.yaml` |
 | Overbroad IAM (03q cloud-IAM rehearsal) | `infra/iam-overbroad.json` |
+| Unsigned payment webhook event (03r) | `payments/webhook-unsigned.json` |
+| Two-org seed / cross-tenant IDs (03t) | `tenants/two-org-seed.json` |
+| Host-poisonable reset link template (03u) | `messaging/reset-link-template.txt` |
 | Go security + staticcheck (gosec) | `main.go` / `go.mod` |
 | Stack fingerprint for tagged nuclei runs | all of the above |
 | Live DAST + localhost port sweep | boot `app.py` → `--live` |
