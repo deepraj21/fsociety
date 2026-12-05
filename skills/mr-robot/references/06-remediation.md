@@ -1,7 +1,7 @@
 # 06 — Remediation playbook
 
 Fix patterns that actually close findings. Load this in Phase 7, after the verdict —
-one section per finding family, each tied back to its attack catalog (`03a`–`03s`).
+one section per finding family, each tied back to its attack catalog (`03a`–`03t`).
 Scanner-provided remediation text (`remediation` fields from kube-linter/nuclei/trivy)
 is the source of truth when present; this file is the pattern behind it.
 
@@ -164,6 +164,17 @@ is the source of truth when present; this file is the pattern behind it.
   no custom trust-all; debug pinning bypass must not ship in release flavors.
 - **Export/debug:** minimize `exported=true`; `debuggable` false in release;
   ContentProvider path permissions; shut DevTools/Metro ports in prod builds.
+
+## Multi-tenant isolation (03t)
+
+- **Every query:** constrain by server-derived `tenant_id` (from session/JWT),
+  never from a client-supplied org header alone; prefer RLS + app checks.
+- **Shared infra:** tenant segment in object keys, cache keys, and search
+  filters; signed URLs carry tenant claim and expiry.
+- **Org switch / invites:** re-issue tokens on switch; single-use invite
+  tokens; bind invite to email; revoke on accept.
+- **Roles:** distinguish platform-admin from tenant-admin in claims and
+  route guards; step-up for impersonation.
 
 ## Rate limiting / DoS (03g/03i)
 

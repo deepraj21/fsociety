@@ -92,6 +92,7 @@ if [ "$g2" = ok ]; then
            references/03q-cloud-iam.md \
            references/03r-payments.md \
            references/03s-mobile-native.md \
+           references/03t-multi-tenant.md \
            references/08-local-daemons.md references/09-fuzz-binary.md \
            references/04-report-template.md \
            scripts/scan-all.sh scripts/desync-probe.sh scripts/har-audit.mjs \
