@@ -158,6 +158,8 @@ PYEOF
     fail 4 "capture" "invariant check failed (see $WORK/cap1/capture.json)"
   fi
 else
+  say "  cap1.log tail:"
+  tail -40 "$WORK/cap1.log" 2>/dev/null | while IFS= read -r line; do say "    $line"; done
   fail 4 "capture" "exit $caprc / no capture.json (log: $WORK/cap1.log)"
 fi
 

@@ -523,12 +523,13 @@ async function main() {
   log(`launching ${browserBin} (${headed ? "headed — login pause enabled" : "headless"}, isolated profile)`);
   profileDir = mkdtempSync(join(tmpdir(), "romero-profile-"));
   // GitHub Actions / CI containers often refuse Chromium without --no-sandbox
-  const ciChrome =
-    process.env.GITHUB_ACTIONS === "true" || process.env.CI === "true"
-      ? ["--no-sandbox", "--disable-setuid-sandbox"]
+  const onCi = process.env.GITHUB_ACTIONS === "true" || process.env.CI === "true";
+  const ciChrome = onCi
+      ? ["--no-sandbox", "--disable-setuid-sandbox", "--headless=new"]
       : [];
   chrome = spawn(browserBin, [
-    ...(headed ? [] : ["--headless"]),
+    // On CI prefer --headless=new (in ciChrome); locally keep classic --headless
+    ...(headed ? [] : onCi ? [] : ["--headless"]),
     ...ciChrome,
     "--remote-debugging-port=0", `--user-data-dir=${profileDir}`,
     "--no-first-run", "--no-default-browser-check", "--disable-background-networking",
