@@ -42,7 +42,9 @@ Order matters — cheap proofs first:
      canonical one, the reset flow is poisonable → the victim's token lands on a
      host the attacker controls = **account takeover** (`auth-bypass`, high). Only
      your own account's mail; marker host only; if the app ignores the override,
-     record the canonical-host behavior as the passing control.
+     record the canonical-host behavior as the passing control. Channel depth
+     (OTP brute/fatigue, SMS/email injection, inbound notify webhooks, secondary
+     channel takeover) → [03u](03u-messaging-channels.md).
 
 ## 2. Authentication bypass (WSTG-ATHN-04)
 
@@ -93,7 +95,8 @@ Two-account methodology (create both locally):
 
 ## 5. Account/session lifecycle (WSTG-IDNT)
 
-- Registration: username enumeration, open mass-user-creation, email verification bypass.
+- Registration: username enumeration, open mass-user-creation, email verification bypass
+  (delivery-channel tricks → [03u](03u-messaging-channels.md)).
 - Privilege changes must re-authenticate (step-up) — check password-change without current PW.
 - Session logout/timeout verified by re-using old cookie after logout (WSTG-SESS-06/07).
 

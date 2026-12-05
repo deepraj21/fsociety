@@ -110,7 +110,8 @@ a browser/proxy HAR capture to review (or a TLS-terminating hop) adds 03l;
 Terraform/CFN/Pulumi/CDK, IAM policy JSON, or CI cloud OIDC login actions add 03q;
 Stripe/PayPal/Braintree (or checkout/webhook/refund money flows) add 03r;
 android/ios/RN/Flutter/Capacitor (or WebView bridges / App Links) add 03s;
-tenant/org/workspace ids, RLS, or org-switch/invite flows add 03t.
+tenant/org/workspace ids, RLS, or org-switch/invite flows add 03t;
+SendGrid/SES/Twilio (or otp/forgot/verify / inbound notify webhooks) add 03u.
 
 Seed your attacker notebook with top-3 entry-point hypotheses: *if I were breaking in,
 which endpoint do I hit first, and why?*
@@ -217,7 +218,8 @@ severity first:
    [03q](references/03q-cloud-iam.md) (cloud IAM privilege, public data plane, metadata/SSRF chain, CI OIDC trust),
    [03r](references/03r-payments.md) (client-trusted amounts, payment webhooks, idempotency, refunds, state skips),
    [03s](references/03s-mobile-native.md) (deep links, WebView bridges, local secrets, cleartext/pinning, exported components),
-   [03t](references/03t-multi-tenant.md) (cross-tenant access, shared-resource leaks, org-switch/invite, platform vs tenant admin).
+   [03t](references/03t-multi-tenant.md) (cross-tenant access, shared-resource leaks, org-switch/invite, platform vs tenant admin),
+   [03u](references/03u-messaging-channels.md) (reset/magic-link poisoning, OTP brute/fatigue, email/SMS injection, channel takeover).
 
 **4b. Live exploitation** (Phase 0 required — local instance + user confirmed):
 
@@ -408,6 +410,7 @@ reading the patch alone.
 | `references/03r-payments.md` | Stripe/PayPal/checkout/webhook/refund surfaces → amount trust, webhook auth, idempotency, refund invariants |
 | `references/03s-mobile-native.md` | android/ios/RN/Flutter/Capacitor → deep links, WebView bridges, storage secrets, cleartext/pinning, exports |
 | `references/03t-multi-tenant.md` | tenant/org/workspace ids, RLS, invites → cross-tenant isolation, shared resources, org-switch, platform admin |
+| `references/03u-messaging-channels.md` | email/SMS/OTP/notify webhooks → reset poisoning, OTP bounds, content injection, channel takeover |
 | `references/04-report-template.md` | Phase 6 — writing the report |
 | `references/06-remediation.md` | Phase 7 — proposing/validating fixes per finding family |
 | `references/07-ci-sarif.md` | CI gates, SARIF export, KEV enrichment |

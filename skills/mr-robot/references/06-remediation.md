@@ -1,7 +1,7 @@
 # 06 — Remediation playbook
 
 Fix patterns that actually close findings. Load this in Phase 7, after the verdict —
-one section per finding family, each tied back to its attack catalog (`03a`–`03t`).
+one section per finding family, each tied back to its attack catalog (`03a`–`03u`).
 Scanner-provided remediation text (`remediation` fields from kube-linter/nuclei/trivy)
 is the source of truth when present; this file is the pattern behind it.
 
@@ -175,6 +175,18 @@ is the source of truth when present; this file is the pattern behind it.
   tokens; bind invite to email; revoke on accept.
 - **Roles:** distinguish platform-admin from tenant-admin in claims and
   route guards; step-up for impersonation.
+
+## Messaging channels (03u)
+
+- **Reset/magic links:** build URLs from a canonical allowlisted host — never
+  raw `Host` / `X-Forwarded-Host`; single-use tokens with short TTL.
+- **OTP:** ≥6 digits (or alphanumeric), attempt lock + rate limit, single-use,
+  invalidate on password change; MFA push with number-matching / rate caps.
+- **Templates:** encode header/body fields; no CRLF from user input into SMTP.
+- **Inbound webhooks:** verify provider signatures fail-closed; idempotent
+  `MessageSid` / event ids.
+- **Channel change:** step-up + verify **both** old and new email/phone before
+  swapping recovery channels.
 
 ## Rate limiting / DoS (03g/03i)
 
