@@ -22,7 +22,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          # Node 22+ has global WebSocket (romero CDP) and matches local toolchain
+          node-version: "22"
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
@@ -47,7 +48,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
