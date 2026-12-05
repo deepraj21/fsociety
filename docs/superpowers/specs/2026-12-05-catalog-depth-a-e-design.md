@@ -1,7 +1,7 @@
 # Design: Catalog depth Phases 28–32 (families A–E)
 
 **Date:** 2026-12-05  
-**Status:** ready for user review (self-review passed: no TBDs; fixture for A is required JSON policy; B–E sections are implementable without further research)  
+**Status:** implemented (Phases 28–32 committed; catalogs `03q`–`03u`)  
 **Repo:** fsociety / `mr-robot`  
 **Approach:** new first-class catalogs `03q`–`03u` (progressive disclosure), one commit per family, no live third-party cloud/mobile/payment traffic (Phase 0 RoE unchanged).
 
