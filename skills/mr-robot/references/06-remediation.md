@@ -1,7 +1,7 @@
 # 06 — Remediation playbook
 
 Fix patterns that actually close findings. Load this in Phase 7, after the verdict —
-one section per finding family, each tied back to its attack catalog (`03a`–`03r`).
+one section per finding family, each tied back to its attack catalog (`03a`–`03s`).
 Scanner-provided remediation text (`remediation` fields from kube-linter/nuclei/trivy)
 is the source of truth when present; this file is the pattern behind it.
 
@@ -151,6 +151,19 @@ is the source of truth when present; this file is the pattern behind it.
 - **State machine:** fulfill only after verified capture/webhook; thank-you
   query params never grant entitlement.
 - **Race:** same as 03e — serialize check-and-charge; do not rely on UI disables.
+
+## Mobile / native (03s)
+
+- **Deep links:** prefer verified App Links / Universal Links; custom schemes
+  only after auth; never put session tokens in query strings.
+- **WebView:** navigation allowlists; no broad `JavascriptInterface` /
+  message handlers exposing secrets or filesystem; disable file://+JS combo.
+- **Secrets:** Keystore/Keychain (or platform secure storage) for tokens;
+  `allowBackup=false` when secrets live on device; no auth tokens in logs.
+- **Transport:** cleartext off in release; pin or at least system CAs with
+  no custom trust-all; debug pinning bypass must not ship in release flavors.
+- **Export/debug:** minimize `exported=true`; `debuggable` false in release;
+  ContentProvider path permissions; shut DevTools/Metro ports in prod builds.
 
 ## Rate limiting / DoS (03g/03i)
 

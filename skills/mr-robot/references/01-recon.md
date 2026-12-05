@@ -63,6 +63,7 @@ Where does untrusted data get **interpreted**?
 | Proxy / WAF / API gateway | nginx/traefik/Cloudflare config in repo | 03b |
 | Cloud IAM / IaC | `*.tf` / CFN / Pulumi / CDK, IAM policy JSON, `serverless.yml`, CI `configure-aws-credentials` / `google-github-actions/auth` / `azure/login` | 03q |
 | Payments / billing | Stripe/PayPal/Braintree/Adyen SDKs, `/checkout` `/webhook` `/refund`, `amount`/`currency`/`price_id` fields | 03r |
+| Mobile / native | `android/` `ios/` RN/Flutter/Capacitor, App Links / Universal Links, WebView bridges | 03s |
 | Input validation layer | schema validation (zod, pydantic, marshmallow) — know what it *does* block | 03a |
 | Logging & alerting | audit logs, failed-auth logs, alert rules | 03d (A09 check) |
 

@@ -108,7 +108,8 @@ adds 03k; SAML SSO (assertions, IdP/SP metadata, python3-saml/opensaml/passport-
 adds 03m; a reverse proxy/CDN in the deploy config (nginx/traefik/envoy) adds 03i;
 a browser/proxy HAR capture to review (or a TLS-terminating hop) adds 03l;
 Terraform/CFN/Pulumi/CDK, IAM policy JSON, or CI cloud OIDC login actions add 03q;
-Stripe/PayPal/Braintree (or checkout/webhook/refund money flows) add 03r.
+Stripe/PayPal/Braintree (or checkout/webhook/refund money flows) add 03r;
+android/ios/RN/Flutter/Capacitor (or WebView bridges / App Links) add 03s.
 
 Seed your attacker notebook with top-3 entry-point hypotheses: *if I were breaking in,
 which endpoint do I hit first, and why?*
@@ -213,7 +214,8 @@ severity first:
    [03o](references/03o-xs-leaks.md) (XS-leaks: ETag/length, connection-pool, frame & timing oracles),
    [03p](references/03p-grpc-sse.md) (gRPC: reflection, transcoding diffs, metadata auth; SSE token/Origin/replay),
    [03q](references/03q-cloud-iam.md) (cloud IAM privilege, public data plane, metadata/SSRF chain, CI OIDC trust),
-   [03r](references/03r-payments.md) (client-trusted amounts, payment webhooks, idempotency, refunds, state skips).
+   [03r](references/03r-payments.md) (client-trusted amounts, payment webhooks, idempotency, refunds, state skips),
+   [03s](references/03s-mobile-native.md) (deep links, WebView bridges, local secrets, cleartext/pinning, exported components).
 
 **4b. Live exploitation** (Phase 0 required — local instance + user confirmed):
 
@@ -402,6 +404,7 @@ reading the patch alone.
 | `references/03p-grpc-sse.md` | `.proto`/grpc-gateway/EventSource/`text/event-stream` surfaces (RPC methods, SSE feeds) → transport authz & differential checks |
 | `references/03q-cloud-iam.md` | Terraform/CFN/Pulumi/CDK, IAM policy JSON, CI cloud OIDC → privilege, public data plane, metadata chain, committed keys |
 | `references/03r-payments.md` | Stripe/PayPal/checkout/webhook/refund surfaces → amount trust, webhook auth, idempotency, refund invariants |
+| `references/03s-mobile-native.md` | android/ios/RN/Flutter/Capacitor → deep links, WebView bridges, storage secrets, cleartext/pinning, exports |
 | `references/04-report-template.md` | Phase 6 — writing the report |
 | `references/06-remediation.md` | Phase 7 — proposing/validating fixes per finding family |
 | `references/07-ci-sarif.md` | CI gates, SARIF export, KEV enrichment |
