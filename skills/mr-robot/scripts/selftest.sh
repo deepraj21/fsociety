@@ -97,6 +97,7 @@ if [ "$g2" = ok ]; then
            references/08-local-daemons.md references/09-fuzz-binary.md \
            references/04-report-template.md \
            scripts/scan-all.sh scripts/desync-probe.sh scripts/har-audit.mjs \
+           scripts/romero-handoff.mjs \
            scripts/cve-audit.mjs scripts/daemon-sweep.sh scripts/fuzz-lane.mjs \
            scripts/dangling-dns.mjs \
            scripts/score.mjs scripts/report.mjs scripts/retest.sh; do
@@ -272,18 +273,23 @@ nrules=$(python3 -c "
 import json; d = json.load(open('$WORK/har-standalone.json'))
 print(len({f['title'].split(':')[0] for f in d['findings']}))" 2>/dev/null || echo 0)
 if [ -n "$RUN" ] && [ "$nrules" -ge 10 ]; then
-  node "$SCRIPT_DIR/har-audit.mjs" --append "$RUN/findings.json" "$WORK/syn.har" >/dev/null 2>&1
-  if python3 - "$RUN/findings.json" <<'PYEOF'
+  # romero-handoff = surface.json + single har-audit --append (do not double-append)
+  mkdir -p "$WORK/handoff"
+  if node "$SCRIPT_DIR/romero-handoff.mjs" "$WORK/syn.har" \
+       --findings "$RUN/findings.json" --out "$WORK/handoff" >/dev/null 2>"$WORK/handoff.err" \
+    && python3 - "$WORK/handoff/surface.json" "$RUN/findings.json" <<'PYEOF'
 import json, sys
-d = json.load(open(sys.argv[1]))
-fs = d["findings"]; ids = [f["id"] for f in fs]
-assert len(set(ids)) == len(ids), "duplicate ids after append"
-assert sum(d["counts"].values()) == len(fs), "counts stale after append"
-assert sum(1 for s in d["scanners"] if s["name"] == "har-audit") == 1, "scanner row not exactly 1"
-assert any(f["source_tool"] == "har-audit" for f in fs), "no merged findings"
+s = json.load(open(sys.argv[1]))
+assert s["schema"] == "mr-robot-romero-surface-v1", "surface schema"
+assert s["endpoint_count"] >= 1 and s["endpoints"], "no endpoints"
+d = json.load(open(sys.argv[2]))
+assert sum(1 for x in d["scanners"] if x["name"] == "har-audit") == 1, "har-audit row not exactly 1"
+assert any(f["source_tool"] == "har-audit" for f in d["findings"]), "no merged findings"
+assert len({f["id"] for f in d["findings"]}) == len(d["findings"]), "dup ids after handoff"
+assert sum(d["counts"].values()) == len(d["findings"]), "counts stale after handoff"
 PYEOF
-  then pass 8 "har-audit" "$nrules rule families, append merge sound"
-  else fail 8 "har-audit" "append merge broke invariants"
+  then pass 8 "har-audit" "$nrules rule families, romero-handoff sound"
+  else fail 8 "har-audit" "handoff broke invariants ($(tail -1 "$WORK/handoff.err" 2>/dev/null))"
   fi
 else fail 8 "har-audit" "only $nrules rule families fired (need >=10)"; fi
 

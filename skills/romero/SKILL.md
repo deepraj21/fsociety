@@ -83,6 +83,20 @@ contacts and exactly what data they receive · 10 performance/caching/protocol �
 advisory observations — romero issues no verdict; production-readiness calls belong
 to `mr-robot`.
 
+### Hand off to mr-robot (optional)
+
+When the user wants a GO/NO-GO or wants HAR findings merged into a scan run,
+point `mr-robot`'s handoff at this out-dir (passive, zero new traffic):
+
+```bash
+node skills/mr-robot/scripts/romero-handoff.mjs <out> \
+  --findings <target>/.mr-robot/run-*/findings.json
+```
+
+That writes `surface.json` (API templates for enumeration) and appends
+`har-audit` findings into `findings.json`. Then `score.mjs` / `report.mjs` as
+usual. Active exploitation still needs Phase 0 on `mr-robot`.
+
 ## Phase 3 — sanity check
 
 ```bash

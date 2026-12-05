@@ -267,10 +267,12 @@ guided by
   checked for PIE/NX/RELRO/canary with the evidence line. A crash input is the
   finding — reproduce with the same seed, triage, never weaponize. Local builds
   only; budget-capped.
-- **Traffic audit** (03l): a browser/mitmproxy HAR capture feeds
-  `scripts/har-audit.mjs` — passive, zero contact — for tokens-in-URL, cleartext
-  credentials, cookie flags, CORS, and version/stack leaks; `--append` merges the
-  results into the run's findings.json for scoring/SARIF. Never commit or share
+- **Traffic audit** (03l): a browser/mitmproxy HAR — or a **`romero` out-dir** —
+  feeds `scripts/har-audit.mjs` / `scripts/romero-handoff.mjs` — passive, zero
+  contact — for tokens-in-URL, cleartext credentials, cookie flags, CORS, and
+  version/stack leaks. Prefer the handoff when romero already ran:
+  `node scripts/romero-handoff.mjs <romero-out> --findings <run>/findings.json`
+  (writes `surface.json` for Phase 2 + appends har-audit). Never commit or share
   raw captures (they contain live credentials).
 
 Record every active step (request, response excerpt, outcome) to the notebook and the
@@ -420,7 +422,8 @@ reading the patch alone.
 
 `scripts/setup-tools.sh` · `scripts/scan-all.sh` · `scripts/backdoor-scan.sh` ·
 `scripts/race-probe.sh` · `scripts/desync-probe.sh` · `scripts/har-audit.mjs` ·
-`scripts/cve-audit.mjs` · `scripts/retest.sh` · `scripts/score.mjs` · `scripts/report.mjs` ·
+`scripts/romero-handoff.mjs` · `scripts/cve-audit.mjs` · `scripts/retest.sh` ·
+`scripts/score.mjs` · `scripts/report.mjs` ·
 `scripts/sarif.mjs` · `scripts/selftest.sh` · `scripts/daemon-sweep.sh` ·
 `scripts/fuzz-lane.mjs` · `scripts/dangling-dns.mjs` ·
 `scripts/wordlist-common-passwords.txt` ·

@@ -24,7 +24,9 @@ cookies and flags, localStorage / sessionStorage / IndexedDB / Cache Storage /
 service workers, tokens & JWTs, third-party contacts, console errors and CSP
 violations — then writes **REPORT.md + .har + capture.json**, all computed locally.
 It never attacks: ordinary page loads only, no fuzzing — if you need a verdict,
-run `mr-robot`.
+run `mr-robot`. Hand a romero out-dir into the current scan with
+`node skills/mr-robot/scripts/romero-handoff.mjs <out> --findings <run>/findings.json`
+(surface map + HAR audit merge).
 
 ```
 /mr-robot take down my product
@@ -204,7 +206,7 @@ browser always runs in an isolated temp profile.
 skills/mr-robot/
 ├── SKILL.md                 # engagement workflow: phases 0–6
 ├── references/              # recon, toolchain, attack playbook, 21 catalogs, report template
-├── scripts/                 # setup-tools.sh · scan-all.sh · backdoor-scan.sh · race-probe.sh · desync-probe.sh · daemon-sweep.sh · fuzz-lane.mjs · dangling-dns.mjs · har-audit.mjs · cve-audit.mjs · retest.sh · score.mjs · report.mjs · sarif.mjs · selftest.sh
+├── scripts/                 # setup-tools.sh · scan-all.sh · backdoor-scan.sh · race-probe.sh · desync-probe.sh · daemon-sweep.sh · fuzz-lane.mjs · dangling-dns.mjs · har-audit.mjs · romero-handoff.mjs · cve-audit.mjs · retest.sh · score.mjs · report.mjs · sarif.mjs · selftest.sh
 └── assets/                  # offline SAST rule pack, gitleaks config, path/param wordlists
 
 skills/romero/

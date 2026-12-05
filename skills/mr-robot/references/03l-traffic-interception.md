@@ -15,10 +15,18 @@ unauthorized access, full stop — even when the Wi-Fi is open.
 
 ## Capture → audit workflow (passive, zero contact)
 
-1. **Capture.** In Chrome/Firefox DevTools → Network → reproduce the flow →
-   right-click → *Save all as HAR*. Or record through mitmproxy (below).
+1. **Capture.** Prefer the companion skill **`romero`** against a URL you own
+   (`capture.mjs` → `capture.har` + `capture.json`). Or Chrome/Firefox DevTools
+   → Network → *Save all as HAR*. Or record through mitmproxy (below).
+   **Handoff (one shot):** fold a romero out-dir into the current scan run —
+   writes `surface.json` (Phase 2 endpoint templates) and appends har-audit
+   findings:
+   ```
+   node skills/mr-robot/scripts/romero-handoff.mjs <romero-out-dir> \
+     --findings TARGET/.mr-robot/run-*/findings.json
+   ```
 2. **Audit.** `node skills/mr-robot/scripts/har-audit.mjs capture.har` →
-   findings-v1 JSON on stdout. Red flags to read first:
+   findings-v1 JSON on stdout (or use `romero-handoff.mjs` above). Red flags to read first:
    - `jwt-in-query` / `secret-in-query` — URL query strings land in server logs,
      proxies, browser history, and `Referer` headers on every outbound link.
      A JWT in a URL is a finding even over perfect TLS (CWE-598).
