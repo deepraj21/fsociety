@@ -1,7 +1,7 @@
 # 06 — Remediation playbook
 
 Fix patterns that actually close findings. Load this in Phase 7, after the verdict —
-one section per finding family, each tied back to its attack catalog (`03a`–`03q`).
+one section per finding family, each tied back to its attack catalog (`03a`–`03r`).
 Scanner-provided remediation text (`remediation` fields from kube-linter/nuclei/trivy)
 is the source of truth when present; this file is the pattern behind it.
 
@@ -135,8 +135,22 @@ is the source of truth when present; this file is the pattern behind it.
   version column, or atomic compare-and-set (`update … where balance >= ?`).
 - Money/inventory flows: idempotency keys on mutations, single-use tokens for
   voucher/redemption paths, constraints at the DB layer (unique indexes) — not
-  application-level checks alone.
+  application-level checks alone. Processor/webhook specifics → **Payments (03r)**.
 - Quotas/limits: enforce server-side atomically; client-side counters are UI only.
+
+## Payments (03r)
+
+- **Amounts:** server loads canonical `unit_amount` + `currency` from SKU/`price_id`;
+  never charge a client-supplied `amount`. Reject unknown currencies for that SKU.
+- **Webhooks:** verify signatures fail-closed before any state change; store
+  `event.id` (unique) and ignore replays; separate test vs live secrets.
+- **Idempotency:** require provider Idempotency-Key (or equivalent) on capture/
+  confirm; unique DB constraint on `payment_intent` / order payment row.
+- **Refunds:** `sum(refunds) ≤ capture`; same currency; authz = payer or admin
+  with audit log; no client-chosen refund amount above remaining capturable.
+- **State machine:** fulfill only after verified capture/webhook; thank-you
+  query params never grant entitlement.
+- **Race:** same as 03e — serialize check-and-charge; do not rely on UI disables.
 
 ## Rate limiting / DoS (03g/03i)
 

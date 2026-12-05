@@ -62,6 +62,7 @@ Where does untrusted data get **interpreted**?
 | Federated login (SSO) | OAuth/OIDC deps (`next-auth`, `passport`, `openid-connect`) or SAML (`saml`, `opensaml`, `python3-saml`, IdP metadata XML) | 03k (OAuth/OIDC) / 03m (SAML) |
 | Proxy / WAF / API gateway | nginx/traefik/Cloudflare config in repo | 03b |
 | Cloud IAM / IaC | `*.tf` / CFN / Pulumi / CDK, IAM policy JSON, `serverless.yml`, CI `configure-aws-credentials` / `google-github-actions/auth` / `azure/login` | 03q |
+| Payments / billing | Stripe/PayPal/Braintree/Adyen SDKs, `/checkout` `/webhook` `/refund`, `amount`/`currency`/`price_id` fields | 03r |
 | Input validation layer | schema validation (zod, pydantic, marshmallow) — know what it *does* block | 03a |
 | Logging & alerting | audit logs, failed-auth logs, alert rules | 03d (A09 check) |
 

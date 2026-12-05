@@ -28,9 +28,10 @@ For each business flow: write the *intended* sequence → break it.
 - **Misuse defenses** (-07): CAPTCHA/bot checks bypassable via API; identical automation
   not rate-limited (cross-link 03b rate-limit).
 - **Unexpected uploads** (-08/09): → 03c.
-- **Payment functionality** (-10): negative amounts, `0`, `0.01` vs `100`, currency
-  confusion (`amount=100` cents vs units), webhook signature not verified (Stripe/ PayPal
-  `verify_signature` skipped → forge `payment_succeeded`), replayed webhook, refund > charge.
+- **Payment functionality** (-10): → [03r](03r-payments.md) for client-trusted
+  amounts, webhook authenticity/replay, idempotency & double-charge, refund/
+  credit invariants, state-machine skips, and unsafe processor-payload
+  consumption. Keep this row as the WSTG pointer only.
 
 ## ORM / search-filter data leaks (Top-10 #2 — "more than you joined for")
 

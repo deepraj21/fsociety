@@ -107,7 +107,8 @@ service adds 03h; GraphQL or WebSocket endpoints add 03j; delegated login (OAuth
 adds 03k; SAML SSO (assertions, IdP/SP metadata, python3-saml/opensaml/passport-saml)
 adds 03m; a reverse proxy/CDN in the deploy config (nginx/traefik/envoy) adds 03i;
 a browser/proxy HAR capture to review (or a TLS-terminating hop) adds 03l;
-Terraform/CFN/Pulumi/CDK, IAM policy JSON, or CI cloud OIDC login actions add 03q.
+Terraform/CFN/Pulumi/CDK, IAM policy JSON, or CI cloud OIDC login actions add 03q;
+Stripe/PayPal/Braintree (or checkout/webhook/refund money flows) add 03r.
 
 Seed your attacker notebook with top-3 entry-point hypotheses: *if I were breaking in,
 which endpoint do I hit first, and why?*
@@ -211,7 +212,8 @@ severity first:
    [03n](references/03n-known-cves.md) (known exploited CVEs: fingerprint → verify → prove),
    [03o](references/03o-xs-leaks.md) (XS-leaks: ETag/length, connection-pool, frame & timing oracles),
    [03p](references/03p-grpc-sse.md) (gRPC: reflection, transcoding diffs, metadata auth; SSE token/Origin/replay),
-   [03q](references/03q-cloud-iam.md) (cloud IAM privilege, public data plane, metadata/SSRF chain, CI OIDC trust).
+   [03q](references/03q-cloud-iam.md) (cloud IAM privilege, public data plane, metadata/SSRF chain, CI OIDC trust),
+   [03r](references/03r-payments.md) (client-trusted amounts, payment webhooks, idempotency, refunds, state skips).
 
 **4b. Live exploitation** (Phase 0 required — local instance + user confirmed):
 
@@ -386,7 +388,7 @@ reading the patch alone.
 | `references/03b-auth-gateway.md` | auth, sessions, RBAC, rate limits exist (or Phase 4) |
 | `references/03c-ssrf-access-file.md` | URL-fetching params, file upload/download, path joins |
 | `references/03d-supply-chain-backdoors.md` | always (backdoor hunt is passive) |
-| `references/03e-business-logic.md` | payments, quotas, workflows, multi-step flows |
+| `references/03e-business-logic.md` | quotas, workflows, multi-step flows (payments depth → 03r) |
 | `references/03f-llm-agentic.md` | project calls an LLM/agent/RAG |
 | `references/03g-config-crypto-misc.md` | always (config, crypto, logging, error handling) |
 | `references/03h-memory-safety.md` | C/C++/Rust/Go unsafe code present |
@@ -399,6 +401,7 @@ reading the patch alone.
 | `references/03o-xs-leaks.md` | cross-origin state questions (account existence, redirect targets, activity) → side-channel oracle recipes |
 | `references/03p-grpc-sse.md` | `.proto`/grpc-gateway/EventSource/`text/event-stream` surfaces (RPC methods, SSE feeds) → transport authz & differential checks |
 | `references/03q-cloud-iam.md` | Terraform/CFN/Pulumi/CDK, IAM policy JSON, CI cloud OIDC → privilege, public data plane, metadata chain, committed keys |
+| `references/03r-payments.md` | Stripe/PayPal/checkout/webhook/refund surfaces → amount trust, webhook auth, idempotency, refund invariants |
 | `references/04-report-template.md` | Phase 6 — writing the report |
 | `references/06-remediation.md` | Phase 7 — proposing/validating fixes per finding family |
 | `references/07-ci-sarif.md` | CI gates, SARIF export, KEV enrichment |
