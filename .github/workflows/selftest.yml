@@ -27,6 +27,14 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # Minimal scanners so scan-all produces findings against the fixture
+      # (full setup-tools.sh is optional; gitleaks hits planted secrets).
+      - name: Install gitleaks
+        run: |
+          ver=8.21.2
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${ver}/gitleaks_${ver}_linux_x64.tar.gz" \
+            | sudo tar -xz -C /usr/local/bin gitleaks
+          gitleaks version
       - name: Run mr-robot selftest
         run: bash skills/mr-robot/scripts/selftest.sh --quick
 
